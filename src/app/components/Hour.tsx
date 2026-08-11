@@ -10,18 +10,20 @@ const hourMinuteRotate = () => {
 
 const rotateHour = () => {
   const hour = new Date(Date.now()).getHours();
-  if (hour === 12) return `${270 + hourMinuteRotate()}deg`;
-  if (hour === 1) return `${300 + hourMinuteRotate()}deg`;
-  if (hour === 2) return `${330 + hourMinuteRotate()}deg`;
-  if (hour === 3) return `${0 + hourMinuteRotate()}deg`;
-  if (hour === 4) return `${30 + hourMinuteRotate()}deg`;
-  if (hour === 5) return `${60 + hourMinuteRotate()}deg`;
-  if (hour === 6) return `${90 + hourMinuteRotate()}deg`;
-  if (hour === 7) return `${120 + hourMinuteRotate()}deg`;
-  if (hour === 8) return `${150 + hourMinuteRotate()}deg`;
-  if (hour === 9) return `${180 + hourMinuteRotate()}deg`;
-  if (hour === 10) return `${210 + hourMinuteRotate()}deg`;
-  if (hour === 11) return `${240 + hourMinuteRotate()}deg`;
+
+  if ([0, 1, 2, 12, 13, 14].includes(hour)) {
+    if (hour === 12 || hour === 0) return `${270 + hourMinuteRotate()}deg`;
+    if (hour === 1 || hour === 13) return `${300 + hourMinuteRotate()}deg`;
+    if (hour === 2 || hour === 14) return `${330 + hourMinuteRotate()}deg`;
+  }
+
+  let gottenDegrees;
+  if (hour < 12) {
+    gottenDegrees = (hour - 3) * 30;
+  } else {
+    gottenDegrees = (hour - 15) * 30;
+  }
+  return `${gottenDegrees + hourMinuteRotate()}deg`;
 };
 
 export const Hour = () => {
